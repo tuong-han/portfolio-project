@@ -1,0 +1,293 @@
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: #1c2a22;
+  font-family: "Raleway", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+nav,
+.btn {
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid #0f3d24;
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 2. Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 16px 0 8px;
+  background-color: #ffffff;
+}
+
+nav {
+  display: flex;
+  width: fit-content;
+  gap: 4px;
+  margin: 0 auto;
+  padding: 6px;
+  border-radius: 30px;
+  background-color: #7bbba3;
+}
+
+nav a {
+  padding: 10px 20px;
+  border-radius: 30px;
+  color: #0f3d24;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.nav.active {
+  color: #fff;
+}
+
+
+/* 3. About section */
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 24px 0 56px;
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  width: min(52vw, 200px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background-color: #c9d1db;
+  color: #111111;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 1.6rem;
+}
+
+.hero h1 {
+  margin: 0;
+  color: #3a7a63;
+  font-size: 2.6rem;
+}
+
+.hero p {
+  max-width: 30rem;
+  margin: 12px auto 24px;
+  color: #0f3d24;
+  font-size: 1.25rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 32px;
+  border-radius: 30px;
+  background-color: #7bbba3;
+  color: #0f3d24;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+
+/* 4. Shared section and card styles */
+.band {
+  padding: 40px 0 72px;
+  background-color: #cfe4db;
+}
+
+.band h2 {
+  margin: 0 0 24px;
+  color: #0f3d24;
+  font-size: 2rem;
+}
+
+#skills h2 {
+  text-align: center;
+}
+
+.card {
+  padding: 24px 28px;
+  border-radius: 24px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 74, 42, 0.1);
+  margin: 25px;
+}
+
+.card h3 {
+  margin: 0 0 14px;
+  color: #2b3015;
+  font-family: "Raleway", Arial, sans-serif;
+  font-size: 1.2rem;
+}
+
+.card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card ul.dots {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.card li + li {
+  margin-top: 2px;
+}
+
+/* 5. Skills cards */
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.skills .wide {
+  grid-column: 1 / -1;
+}
+
+/* 6. Project cards */
+.projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.proj {
+  padding: 16px 16px 22px;
+}
+
+
+.proj img{
+    /* aspect-ratio: 4 / 3; */
+    margin-bottom: 14px;
+    overflow: hidden;
+    border-radius: 14px;
+    height: 70%;
+    width: 100%;
+}
+.proj h3 {
+  margin: 0 4px 6px;
+  color: #1c2a22;
+  font-size: 1.1rem;
+}
+
+.proj p {
+  margin: 0 4px;
+}
+
+/* 7. Contact section */
+.contact {
+  display: grid;
+  gap: 24px;
+
+}
+
+section#contact.band, div#skills.band{
+    background-image: url("images/background.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+
+footer {
+  padding: 0 0 32px;
+  background-color: #cfe4db;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* 8. Layouts for wider screens */
+@media (min-width: 600px) {
+  .projects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  nav {
+    /* margin-left: max(24px, 8vw); */
+    position: sticky;
+
+  }
+
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 40px 0 80px;
+  }
+
+  .avatar {
+    width: 220px;
+  }
+
+  .skills {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .skills .wide {
+    grid-column: auto;
+  }
+
+  .projects {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .contact {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start;
+    gap: 48px;
+  }
+
+  .contact .info {
+    margin-top: 72px;
+  }
+}
+
+@media (max-width: 420px) {
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .skills .wide {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
